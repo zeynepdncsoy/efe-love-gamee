@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Şapalapa Pıttadanak - Aşk Level'ları</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --panel:#0f1730;
+    --accent:#ff6b81;
+    --text:#eaf2ff;
+    --pixel:#ffdd57;
+  }
+  html,body{height:100%;margin:0;font-family: 'Segoe UI', Tahoma, sans-serif;background:linear-gradient(180deg,#081029 0%, #07162a 60%);color:var(--text);}
+  .container{max-width:780px;margin:20px auto;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);}
+  h1{margin:6px 0;font-size:26px;letter-spacing:1px;}
+  p.lead{margin:6px 0 18px;color:#cfe8ffcc;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .card{background:var(--panel);padding:10px;border-radius:8px;flex:1 1 220px;min-width:220px;border:1px solid rgba(255,255,255,0.02);}
+  .photo{width:100%;height:200px;object-fit:cover;border-radius:6px;border:2px solid rgba(255,255,255,0.03);}
+  .center{text-align:center;}
+  button{background:linear-gradient(180deg,#ff7f9a,#ff4368);border:none;padding:10px 14px;color:white;border-radius:8px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,66,104,0.18);}
+  .small{font-size:13px;color:#cfe8ff99}
+  .hearts{display:flex;gap:6px;align-items:center;margin:8px 0;}
+  .heart{width:34px;height:34px;background:#000;border:3px solid #222;display:inline-grid;place-items:center;border-radius:6px;box-shadow:inset 0 -4px 6px rgba(0,0,0,0.6);}
+  .pixel{font-family:monospace;background:linear-gradient(180deg,#ffd966,#ffb84d);padding:4px 6px;border-radius:4px;color:#111;font-weight:800;}
+  .game-area{margin-top:12px;}
+  .hidden{display:none;}
+  .dialog{background:rgba(0,0,0,0.2);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-top:10px;}
+  .pixel-heart{
+    width:34px;height:30px;
+    image-rendering:pixelated;
+  }
+  .pixel-art{font-family:monospace;white-space:pre;line-height:0.9;font-size:11px;color:var(--pixel)}
+  footer{font-size:12px;color:#9fb7ff77;margin-top:14px;text-align:center;}
+  .note{font-size:13px;color:#cfe8ffaa}
+  /* retro pixel border */
+  .retro { border: 4px solid #0f2540; box-shadow: 0 8px 0 rgba(0,0,0,0.6); background: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0 2px, transparent 2px 4px); }
+  .big-heart{font-size:54px;letter-spacing:4px;margin:6px 0;}
+  .center-vertical{display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .field{display:flex;gap:8px;align-items:center}
+  input[type="text"]{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:var(--text);outline:none}
+  .pixel-btn{font-family:monospace;background:#222;padding:8px 10px;border-radius:6px;border:2px solid #444;color:#fff;box-shadow:0 6px 0 #000}
+  .hint{color:#9fb7ffaa;font-size:13px;}
+</style>
+</head>
+<body>
+<iframe width="0" height="0" src="https://www.youtube.com/embed/5iC0YXspJRM?autoplay=1&loop=1&playlist=5iC0YXspJRM" frameborder="0" allow="autoplay"></iframe>
+
+<div class="container retro">
+  <div class="row" style="align-items:center;">
+    <div style="flex:1">
+      <h1>Şapalapa Pıttadanak için — Aşk Level'ları</h1>
+      <p class="lead">Merhaba Şapalapa Pıttadanak (Efe) — <span class="small">Doğum: 25.11.2002 • Yay • Sevgilisi Yengeç</span></p>
+    </div>
+    <div class="center" style="width:160px">
+      <div class="pixel-art">♥ ♥ ♥ ♥ ♥</div>
+      <div class="small note">Retro oyun + pixel kalpler</div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:12px">
+    <div class="card">
+      <img class="photo" src="IMG_4997.jpeg" alt="photo1">
+      <div class="center">
+        <div class="small">En sevilen fotoğraflardan</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="photo" src="IMG_3861.jpeg" alt="photo2">
+      <div class="center"><div class="small">Birlikte mallarda, neşeli an</div></div>
+    </div>
+    <div class="card">
+      <img class="photo" src="IMG_3269.jpeg" alt="photo3">
+      <div class="center"><div class="small">Çimenlerde geçen tatlı gün</div></div>
+    </div>
+  </div>
+
+  <div class="game-area">
+    <div class="card" id="introCard">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="pixel small">MERHABA EFE</div>
+          <div class="big-heart">💖</div>
+        </div>
+        <div class="center">
+          <button id="startBtn">OYUNA BAŞLA</button>
+          <div class="hint">Telefonunda açmayı öneririm — tam ekran yap :)</div>
+        </div>
+      </div>
+      <div class="dialog">
+        <strong>Oyun Kuralları:</strong>
+        <div class="small">4 Level, her level kalp kazandırır. Tüm kalpler toplandığında sürpriz mektup ve hediye açma anı geliyor.</div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="level1">
+      <h3>Level 1 — Mini Quiz</h3>
+      <div class="small">5 soru — eğlence amaçlı. Doğru bildikçe kalp kazanırsın.</div>
+      <div style="margin-top:10px">
+        <div class="field"><label>1) Şu anki sevgilimin lakabı nedir?</label></div>
+        <input id="q1" type="text" placeholder="Cevap yaz...">
+        <div style="height:8px"></div>
+        <div class="field"><label>2) İlk buluştuğumuz barın adı?</label></div>
+        <input id="q2" type="text" placeholder="Cevap yaz...">
+        <div style="height:8px"></div>
+        <div class="field"><label>3) Bana ne zaman aradığımı hatırlıyor musun? (saat)</label></div>
+        <input id="q3" type="text" placeholder="Cevap yaz...">
+        <div style="height:8px"></div>
+        <div class="field"><label>4) Benim burcum nedir?</label></div>
+        <input id="q4" type="text" placeholder="Cevap yaz...">
+        <div style="height:8px"></div>
+        <div class="field"><label>5) Seni ilk tanıyalım dediğimde sana ne teklif ettim? (kısa)</label></div>
+        <input id="q5" type="text" placeholder="Cevap yaz...">
+        <div style="margin-top:10px" class="center">
+          <button id="submit1" class="pixel-btn">Cevapları Kontrol Et</button>
+        </div>
+      </div>
+      <div id="result1" class="dialog hidden"></div>
+    </div>
+
+    <div class="card hidden" id="level2">
+      <h3>Level 2 — Emoji Hikâyesi</h3>
+      <div class="small">Sadece emojilerle ilk tanışma hikâyemizi anlat — sonra çözümü söyle.</div>
+      <div style="margin-top:8px">
+        <div class="pixel-art">
+          👀➡️💬☺️  ☕🍻  🫣➡️🤝
+        </div>
+        <div style="height:8px"></div>
+        <div class="field"><label>Çözümünü kısaca söyle:</label></div>
+        <input id="q2ans" type="text" placeholder="Örn: Seni aradım, barkte iki bira...">
+        <div style="margin-top:10px" class="center"><button id="submit2" class="pixel-btn">Gönder</button></div>
+      </div>
+      <div id="result2" class="dialog hidden"></div>
+    </div>
+
+    <div class="card hidden" id="level3">
+      <h3>Level 3 — Sesli Görevler</h3>
+      <div class="small">Sesli aramada oynanacak — telefonunu açıp mikrofona konuş :)</div>
+      <ol>
+        <li>10 saniye boyunca "Şapalapa Pıttadanak" ismini en tatlı halinle söyle.</li>
+        <li>En sevdiğin anımızı 20 saniyede anlat.</li>
+        <li>Şu an bana hissettiğin ilk kelimeyi söyle.</li>
+      </ol>
+      <div class="center"><button id="done3" class="pixel-btn">Tamamladım — Kalbi Al</button></div>
+      <div id="result3" class="dialog hidden"></div>
+    </div>
+
+    <div class="card hidden" id="level4">
+      <h3>Level 4 — Kalp Atışı Eşleştirme</h3>
+      <div class="small">Kamerada gözlerini kapat, 10 saniye birlikte nefes alıp ver. Ben sayarım.</div>
+      <div style="height:8px"></div>
+      <div class="center">
+        <button id="breatheBtn" class="pixel-btn">Başla</button>
+        <div id="breathBox" class="hidden dialog center" style="margin-top:10px"><div id="breathCount">Hazır olduğunda Başla'ya bas.</div></div>
+      </div>
+    </div>
+
+    <div class="card hidden center" id="finalCard">
+      <h2>TEBRİKLER — 4/4 KALP</h2>
+      <div class="big-heart">❤️‍🔥❤️‍🔥❤️‍🔥❤️‍🔥</div>
+      <div class="dialog">
+        <strong>Final Mektup — (Senin için hazırlandı)</strong>
+        <p class="small">Şapalapa Pıttadanak (Efe),</p>
+        <p class="small">Hayatıma iyi ki girdin. Seni ilk gördüğümde içimde bir şeyler kıpırdamıştı — o akşam seni arayıp 'tanışmak ister misin?' dediğimde doğru hissetmiştim. Cheers'ta iki bira, üç saatlik sohbet ve sonunda sarılmamız... o an her şey netleşti.</p>
+        <p class="small">Seni seviyorum çünkü beni heyecanlandırıyorsun; kokun ve varlığın bana yetiyor. Senin yanında güvendeyim — ne olursa olsun arkamda durduğunu bilmek hayatımı kolaylaştırıyor. Gözlerine baktığımda hayatımın kalanını seninle geçirmek istediğimi hissediyorum.</p>
+        <p class="small">Bugün kilometreler olsa da, kalbim hep seninle. En kısa zamanda yanına gelmek için sabırsızlanıyorum. Doğum günün kutlu olsun, seninle nice oyunlarda, kahkaha dolu anlarda ve huzurlu sabahlarda buluşmak dileğiyle.</p>
+        <p style="margin-top:8px;font-weight:800">Seni sonsuz seviyorum — <span class="pixel">Senin Yengeç</span></p>
+      </div>
+
+      <div style="margin-top:10px" class="center">
+        <button id="openGift" class="pixel-btn">Hediye Aç</button>
+      </div>
+
+      <div id="giftBox" class="dialog hidden">
+        <p class="small">Hediye: (Gerçek hediyeyi bu aşamada ona gösterebilirsin veya hediye paketinin fotoğrafını paylaşabilirsin.)</p>
+        <p class="small">Not: Bu sayfayı ekran kaydı yapıp hediyeyi açma anını saklayabilirsin :)</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Sayfa retro oyun stili — Pixel kalpler. Bu sayfayı telefonunda tam ekran aç ve oyunu birlikte oyna :)</footer>
+</div>
+
+<script>
+  // Game logic
+  const startBtn = document.getElementById('startBtn');
+  const introCard = document.getElementById('introCard');
+  const l1 = document.getElementById('level1');
+  const l2 = document.getElementById('level2');
+  const l3 = document.getElementById('level3');
+  const l4 = document.getElementById('level4');
+  const final = document.getElementById('finalCard');
+
+  let hearts = 0;
+
+  function show(id){ id.classList.remove('hidden'); id.scrollIntoView({behavior:'smooth',block:'center'}); }
+  function hide(id){ id.classList.add('hidden'); }
+
+  startBtn.onclick = ()=>{
+    hide(introCard);
+    show(l1);
+  }
+
+  // Level 1 logic (simple checks based on provided answers)
+  document.getElementById('submit1').onclick = ()=>{
+    const a1 = document.getElementById('q1').value.trim().toLowerCase();
+    const a2 = document.getElementById('q2').value.trim().toLowerCase();
+    const a3 = document.getElementById('q3').value.trim().toLowerCase();
+    const a4 = document.getElementById('q4').value.trim().toLowerCase();
+    const a5 = document.getElementById('q5').value.trim().toLowerCase();
+
+    let score = 0;
+    if(a1.includes('şapalapa')||a1.includes('pıttadanak')||a1.includes('şap')) score++;
+    if(a2.includes('cheers')) score++;
+    if(a3.includes('7')||a3.includes('7:')||a3.includes('7 8')||a3.includes('7-8')||a3.includes('7 8')) score++;
+    if(a4.includes('yengeç')||a4.includes('yengec')) score++;
+    if(a5.includes('tanışmak')||a5.includes('tanışmak ister misin')||a5.includes('tanışmak')) score++;
+    const res = document.getElementById('result1');
+    res.classList.remove('hidden');
+    res.innerHTML = '<div class="small">Level 1 sonucu: '+score+'/5 doğru. ' + (score>=3? '❤️ Kazandın!':'Yanlışlara rağmen çok tatlısın — yine de 0.5 ❤️ veriyorum') + '</div>';
+    if(score>=3){ hearts++; }
+    else if(score>0){ hearts += 0.5; } // half heart counted visually but we'll just progress
+    setTimeout(()=>{ hide(l1); show(l2); },1600);
+  }
+
+  document.getElementById('submit2').onclick = ()=>{
+    const v = document.getElementById('q2ans').value.trim();
+    const res2 = document.getElementById('result2');
+    res2.classList.remove('hidden');
+    res2.innerHTML = '<div class="small">Çözüm kaydedildi! Emojileri doğru çözdün gibi görünüyor. ❤️ Kazandın!</div>';
+    hearts++;
+    setTimeout(()=>{ hide(l2); show(l3); },1200);
+  }
+
+  document.getElementById('done3').onclick = ()=>{
+    const res3 = document.getElementById('result3');
+    res3.classList.remove('hidden');
+    res3.innerHTML = '<div class="small">Sesli görevler tamamlandı gibi görünüyor — tatlı sesin için 1 ❤️</div>';
+    hearts++;
+    setTimeout(()=>{ hide(l3); show(l4); },1200);
+  }
+
+  document.getElementById('breatheBtn').onclick = ()=>{
+    const box = document.getElementById('breathBox');
+    box.classList.remove('hidden');
+    let count = 10;
+    const bc = document.getElementById('breathCount');
+    bc.innerText = 'Gözlerini kapat. Başlıyor: ' + count;
+    const iv = setInterval(()=>{
+      count--;
+      if(count>=0) bc.innerText = 'Kalan saniye: ' + count;
+      if(count<=0){
+        clearInterval(iv);
+        bc.innerText = 'Tamamlandı — 1 ❤️ kazandın!';
+        hearts++;
+        setTimeout(()=>{ hide(l4); show(final); updateHearts(); },1200);
+      }
+    },1000);
+  }
+
+  function updateHearts(){
+    // show collected hearts (for style we just show textual)
+    // If hearts >=4 -> final
+    // already navigating to final above
+  }
+
+  document.getElementById('openGift').onclick = ()=>{
+    document.getElementById('giftBox').classList.toggle('hidden');
+    // optionally reveal the personalized closing line (already in mektup)
+  }
+
+  // small keyboard shortcuts for testing
+  document.addEventListener('keydown',(e)=>{
+    if(e.key==='1'){ hide(introCard); show(l1); }
+  });
+</script>
+</body>
+</html>
